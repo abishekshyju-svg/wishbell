@@ -506,14 +506,14 @@ body.closed.with-banner main{height:calc(100svh - 90px)}
   const ad=document.createElement('iframe')
   ad.title='Advertisement'
   ad.referrerPolicy='origin'
-  ad.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox'
+  ad.setAttribute('allow',"camera 'none'; microphone 'none'; geolocation 'none'")
   ad.width=native?'100%':'320'
   ad.height=native?'320':'50'
   ad.loading=native?'lazy':'eager'
   const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="origin"><style>body{margin:0}</style>'
   ad.srcdoc=head+(native?
    '<div id="container-'+nativeId+'"></div><script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/'+nativeId+'"><\/script>':
-   '<script>var atOptions={key:"'+bannerId+'",format:"iframe",height:50,width:320,params:{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/'+bannerId+'"><\/script>')
+   '<script>window.atOptions={key:"'+bannerId+'",format:"iframe",height:50,width:320,params:{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/'+bannerId+'"><\/script>')
   slot.append(ad)
  }
  place(false)
