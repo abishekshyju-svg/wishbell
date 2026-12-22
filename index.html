@@ -1,0 +1,455 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Christmas & New Year 2027 • WishBell</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#041630;color:#fff}main{position:relative;height:100svh;overflow:hidden;background:url(night.webp) center/100% 100%}canvas{position:absolute;inset:0;width:100%;height:100%}button,input{font:600 15px system-ui;color:white;border:1px solid #ffdf9980;background:#081930dd;border-radius:30px;padding:12px 16px;cursor:pointer}button:hover{border-color:white}footer{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));width:100%;display:flex;justify-content:center;gap:7px}#edit{background:linear-gradient(#d42734,#970919);box-shadow:0 3px 14px #0006}dialog{color:white;background:#071d39;border:1px solid #ffda89;border-radius:22px;width:min(380px,94%);padding:25px;text-align:center}dialog::backdrop{background:#0008}input{width:100%;margin:18px 0 10px;background:white;color:#112}#share{background:#08744a;width:100%;margin-bottom:10px}label{display:block;font:24px Georgia}#done{float:right;padding:2px 9px}#msg{font:14px system-ui}#sound{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;padding:9px 13px;font-size:14px;box-shadow:0 2px 10px #0005}#gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse,#041731ed 12%,#041735dd 37%,#05143311 75%),url(night.webp) center/100% 100%;transition:opacity .55s .35s;overflow:auto}
+#gate[hidden],body.closed footer,body.closed #sound,body.closed #clock,body.closed #letter,body.closed #read{display:none}
+#gate h1{font:italic bold clamp(28px,5svh,58px) Georgia;color:#ffe197;margin:0;overflow-wrap:anywhere;max-width:92%;text-shadow:0 3px 5px #000}
+#intro{margin:7px 0 0;font:clamp(16px,2.5svh,26px) Georgia;max-width:92%}
+#unwrap{background:none;border:0;padding:0;color:#271003}
+#unwrap strong{display:block;padding:14px 23px;background:linear-gradient(#fff1bb,#ffc255);border-radius:50px;box-shadow:0 0 23px #ffbb4355}
+#present{display:block;position:relative;font-size:min(1vw, .55svh,6px);width:42em;height:32em;margin:15em auto 8em;background:linear-gradient(90deg,#930527,#fc3546 38%,#aa0018);border-radius:2em;box-shadow:inset 0 5em 3em #46001990,0 0 14em #ffaf4166;animation:bob 2.5s ease-in-out infinite}
+#present:before,#lid:before{content:'';position:absolute;left:41%;width:18%;height:100%;background:linear-gradient(90deg,#dc8810,#fff197,#e78b04)}
+#lid{position:absolute;left:-5%;top:-2em;width:110%;height:8em;background:linear-gradient(100deg,#bd0e23,#ff4747,#b20728);border-radius:1em;transition:transform .65s}
+#lid i{position:absolute;bottom:100%;width:14em;height:9em;border:2.6em solid #ffce55;right:48%;border-radius:70% 75% 5% 65%;transform:skewY(13deg);box-shadow:inset 0 0 0 .6em #db8115}
+#lid i+i{left:48%;transform:scaleX(-1) skewY(13deg)}
+@keyframes bob{50%{transform:translateY(-2em) rotate(2deg)}}
+#gate.open{opacity:0;pointer-events:none}#gate.open #lid{transform:translate(-8em,-38em) rotate(-32deg)}
+#clock,#read{position:absolute;top:12px;left:10px;background:#041730e8;border:1px solid #ffe2a399;border-radius:14px;padding:6px 11px;font:600 12px/1.5 system-ui;color:#ffeaaf;white-space:pre;font-variant-numeric:tabular-nums}
+#read{top:82px;padding:8px 12px;font-size:18px}
+#letter{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12svh + 12px);width:min(93%,500px);background:#061930ed;border:1px solid #e5bb67;border-radius:18px;padding:14px 30px;color:#fff2cf;font:italic 18px/1.45 Georgia;text-align:center;overflow-wrap:anywhere;max-height:25svh;overflow:auto}
+#letter b{position:absolute;right:10px;top:3px}
+#edit{background:#087546}footer{padding:0 5px}footer button{padding:11px 12px;font-size:14px}
+@media(prefers-reduced-motion:reduce){#present{animation:none}#gate,#lid{transition:none}}
+body.closed #tilt{display:none}#tilt{position:absolute;right:12px;top:65px;padding:8px 12px;font-size:13px}#tilt[aria-pressed=true]{background:#ffdb85;color:#132140}#lang{position:absolute;z-index:2;bottom:max(14px,env(safe-area-inset-bottom));right:10px;height:46px;width:min(32vw,160px);border:1px solid #ffdf99aa;border-radius:24px;padding:0 9px;background:#081930ee;color:white;font:600 14px system-ui;cursor:pointer}
+body.closed #lang{top:16px;bottom:auto}
+footer{width:calc(100% - min(32vw,160px) - 12px);left:0;align-items:center}
+#edit{font-size:clamp(12px,3vw,15px);min-height:46px;overflow-wrap:anywhere}
+@media(min-width:640px){body:not(.closed) #lang{right:calc(50% - 225px)}footer{width:100%;padding-right:170px;direction:ltr}}
+#clock{font-size:clamp(11px,3vw,13px);direction:ltr}
+#intro,#who,#words,#sender,#note{unicode-bidi:plaintext}
+#lab{display:block;font:600 19px system-ui}#note{margin-top:0}
+#box button{font-size:13px;padding:10px}#view,#copy{margin-bottom:5px}
+#sound,#tilt{max-width:40vw;font-size:13px}
+#gate h1{font-family:Georgia,system-ui,serif}
+</style>
+<body class=closed><main><canvas id=art></canvas><audio id=carol loop preload="auto" src="jingle-bells.mp3"></audio><button id=tilt aria-pressed=false hidden>📱 Tilt</button><button id=sound>♫ Play</button><footer><button id=edit>🎁 Add your name</button><button id=save aria-label="Download image">↓</button></footer><div id=clock></div><button id=read aria-label="Read message">💌</button><button id=letter hidden><span id=words></span><b>×</b></button>
+<section id=gate><h1 id=who></h1><p id=intro></p><button id=unwrap><span id=present><span id=lid><i></i><i></i></span></span><strong id=action></strong></button></section>
+<select id=lang aria-label="🌐 Language" dir=auto></select></main>
+<dialog id=box><button id=done aria-label="Close">×</button><label for=sender id=lab>Your name</label><input id=sender dir=auto maxlength=36 autocomplete=name><input id=note dir=auto maxlength=120><button id=share>Share on WhatsApp</button><button id=copy>Copy link</button> <button id=view>Preview</button><div id=msg></div></dialog>
+<script>
+const $=id=>document.getElementById(id),s=$('sender'),q=new URLSearchParams(location.search),bg=new Image(),c=$('art'),base=document.createElement('canvas'),g=base.getContext('2d'),a=c.getContext('2d')
+const translations=[["ta", "தமிழ்", "இனிய கிறிஸ்துமஸ்", "புத்தாண்டு நல்வாழ்த்துகள்", "அன்புடன்,", "உங்கள் இல்லத்தில் சிரிப்பும் உள்ளத்தில் அமைதியும் நிறையட்டும்!", "உங்களுக்காக", "ஒரு கிறிஸ்துமஸ் பரிசு!", "பரிசைத் திறக்கவும்", "வாழ்த்து அனுப்ப", "உங்கள் பெயர்", "உங்கள் செய்தி (விருப்பம்)", "பகிரவும்", "இணைப்பை நகலெடுக்க", "முன்னோட்டம்", "நகலெடுக்கப்பட்டது", "சாய்வு", "இசை", "நிறுத்து"], ["en", "English", "Merry Christmas", "Happy New Year", "With love,", "May your home be filled with laughter and your new year with happy memories!", "Just for you", "A Christmas surprise awaits!", "Open your gift", "Create & share", "Your name", "Your message (optional)", "Share", "Copy link", "Preview", "Link copied", "Tilt", "Play", "Pause"], ["ml", "മലയാളം", "ക്രിസ്മസ് ആശംസകൾ", "പുതുവത്സരാശംസകൾ", "സ്നേഹത്തോടെ,", "നിങ്ങളുടെ വീട്ടിൽ സന്തോഷവും മനസ്സിൽ സമാധാനവും നിറയട്ടെ!", "നിങ്ങൾക്കായി", "ഒരു ക്രിസ്മസ് സമ്മാനം!", "സമ്മാനം തുറക്കൂ", "ആശംസകൾ അയയ്ക്കൂ", "നിങ്ങളുടെ പേര്", "സന്ദേശം (നിർബന്ധമില്ല)", "പങ്കിടുക", "ലിങ്ക് പകർത്തുക", "കാണുക", "പകർത്തി", "ചരിക്കുക", "സംഗീതം", "നിർത്തുക"], ["te", "తెలుగు", "క్రిస్మస్ శుభాకాంక్షలు", "నూతన సంవత్సర శుభాకాంక్షలు", "ప్రేమతో,", "మీ ఇంట ఆనందం, మీ మనసులో ప్రశాంతత నిండాలి!", "మీ కోసం", "ఒక క్రిస్మస్ కానుక!", "కానుక తెరవండి", "శుభాకాంక్షలు పంపండి", "మీ పేరు", "మీ సందేశం (ఐచ్ఛికం)", "పంచుకోండి", "లింక్ కాపీ చేయండి", "చూడండి", "కాపీ అయింది", "వంచండి", "సంగీతం", "ఆపండి"], ["kn", "ಕನ್ನಡ", "ಕ್ರಿಸ್ಮಸ್ ಶುಭಾಶಯಗಳು", "ಹೊಸ ವರ್ಷದ ಶುಭಾಶಯಗಳು", "ಪ್ರೀತಿಯಿಂದ,", "ನಿಮ್ಮ ಮನೆಯಲ್ಲಿ ಸಂತೋಷ ಮತ್ತು ಮನಸ್ಸಿನಲ್ಲಿ ಶಾಂತಿ ತುಂಬಿರಲಿ!", "ನಿಮಗಾಗಿ", "ಒಂದು ಕ್ರಿಸ್ಮಸ್ ಉಡುಗೊರೆ!", "ಉಡುಗೊರೆ ತೆರೆಯಿರಿ", "ಶುಭಾಶಯ ಕಳುಹಿಸಿ", "ನಿಮ್ಮ ಹೆಸರು", "ಸಂದೇಶ (ಐಚ್ಛಿಕ)", "ಹಂಚಿಕೊಳ್ಳಿ", "ಲಿಂಕ್ ನಕಲಿಸಿ", "ಮುನ್ನೋಟ", "ನಕಲಿಸಲಾಗಿದೆ", "ಓರೆಯಾಗಿಸಿ", "ಸಂಗೀತ", "ನಿಲ್ಲಿಸಿ"], ["hi", "हिन्दी", "क्रिसमस की बधाई", "नव वर्ष की शुभकामनाएँ", "स्नेह सहित,", "आपका घर हँसी से और नया साल खुशियों से भरा रहे!", "आपके लिए", "क्रिसमस का एक तोहफ़ा!", "तोहफ़ा खोलें", "शुभकामनाएँ भेजें", "आपका नाम", "आपका संदेश (वैकल्पिक)", "साझा करें", "लिंक कॉपी करें", "देखें", "लिंक कॉपी हुआ", "झुकाएँ", "संगीत", "रोकें"], ["bn", "বাংলা", "শুভ বড়দিন", "শুভ নববর্ষ", "ভালোবাসা সহ,", "আপনার ঘর হাসিতে আর নতুন বছর আনন্দে ভরে উঠুক!", "আপনার জন্য", "বড়দিনের উপহার!", "উপহার খুলুন", "শুভেচ্ছা পাঠান", "আপনার নাম", "আপনার বার্তা (ঐচ্ছিক)", "শেয়ার করুন", "লিংক কপি করুন", "দেখুন", "কপি হয়েছে", "কাত করুন", "গান", "থামান"], ["mr", "मराठी", "नाताळच्या शुभेच्छा", "नववर्षाच्या शुभेच्छा", "प्रेमाने,", "तुमचे घर हास्याने आणि नवे वर्ष आनंदाने भरून जावो!", "तुमच्यासाठी", "नाताळची खास भेट!", "भेट उघडा", "शुभेच्छा पाठवा", "तुमचे नाव", "संदेश (ऐच्छिक)", "शेअर करा", "लिंक कॉपी करा", "पाहा", "कॉपी झाले", "कलवा", "संगीत", "थांबवा"], ["gu", "ગુજરાતી", "નાતાલની શુભેચ્છાઓ", "નવા વર્ષની શુભેચ્છાઓ", "સ્નેહ સહિત,", "તમારું ઘર હાસ્યથી અને નવું વર્ષ ખુશીઓથી ભરાઈ જાય!", "તમારા માટે", "નાતાલની ખાસ ભેટ!", "ભેટ ખોલો", "શુભેચ્છા મોકલો", "તમારું નામ", "સંદેશ (વૈકલ્પિક)", "શેર કરો", "લિંક કૉપિ કરો", "જુઓ", "કૉપિ થઈ", "નમાવો", "સંગીત", "રોકો"], ["pa", "ਪੰਜਾਬੀ", "ਕ੍ਰਿਸਮਸ ਮੁਬਾਰਕ", "ਨਵਾਂ ਸਾਲ ਮੁਬਾਰਕ", "ਪਿਆਰ ਨਾਲ,", "ਤੁਹਾਡਾ ਘਰ ਹਾਸੇ ਨਾਲ ਤੇ ਨਵਾਂ ਸਾਲ ਖ਼ੁਸ਼ੀਆਂ ਨਾਲ ਭਰਿਆ ਰਹੇ!", "ਤੁਹਾਡੇ ਲਈ", "ਕ੍ਰਿਸਮਸ ਦਾ ਤੋਹਫ਼ਾ!", "ਤੋਹਫ਼ਾ ਖੋਲ੍ਹੋ", "ਵਧਾਈਆਂ ਭੇਜੋ", "ਤੁਹਾਡਾ ਨਾਮ", "ਸੁਨੇਹਾ (ਚੋਣਵਾਂ)", "ਸਾਂਝਾ ਕਰੋ", "ਲਿੰਕ ਕਾਪੀ ਕਰੋ", "ਵੇਖੋ", "ਕਾਪੀ ਹੋ ਗਿਆ", "ਝੁਕਾਓ", "ਸੰਗੀਤ", "ਰੋਕੋ"], ["ur", "اردو", "کرسمس مبارک", "نیا سال مبارک", "محبت کے ساتھ،", "آپ کا گھر ہنسی سے اور نیا سال خوشیوں سے بھرا رہے!", "آپ کے لیے", "کرسمس کا ایک تحفہ!", "تحفہ کھولیں", "مبارک باد بھیجیں", "آپ کا نام", "پیغام (اختیاری)", "شیئر کریں", "لنک کاپی کریں", "پیش نظارہ", "کاپی ہو گیا", "جھکائیں", "موسیقی", "روکیں"], ["or", "ଓଡ଼ିଆ", "ବଡ଼ଦିନର ଶୁଭେଚ୍ଛା", "ନବବର୍ଷର ଶୁଭେଚ୍ଛା", "ସ୍ନେହର ସହ,", "ଆପଣଙ୍କ ଘର ହସରେ ଓ ନୂଆ ବର୍ଷ ଖୁସିରେ ଭରିଯାଉ!", "ଆପଣଙ୍କ ପାଇଁ", "ବଡ଼ଦିନର ଉପହାର!", "ଉପହାର ଖୋଲନ୍ତୁ", "ଶୁଭେଚ୍ଛା ପଠାନ୍ତୁ", "ଆପଣଙ୍କ ନାମ", "ବାର୍ତ୍ତା (ଇଚ୍ଛାଧୀନ)", "ସେୟାର କରନ୍ତୁ", "ଲିଙ୍କ୍ କପି କରନ୍ତୁ", "ଦେଖନ୍ତୁ", "କପି ହୋଇଛି", "ଢଳାନ୍ତୁ", "ସଙ୍ଗୀତ", "ବନ୍ଦ କରନ୍ତୁ"], ["ar", "العربية", "ميلاد مجيد", "عام سعيد", "مع حبي،", "ليملأ الفرح بيتكم ولتحمل السنة الجديدة أجمل الذكريات!", "هدية لك", "مفاجأة عيد الميلاد بانتظارك!", "افتح هديتك", "أرسل تهنئة", "اسمك", "رسالتك (اختيارية)", "مشاركة", "نسخ الرابط", "معاينة", "تم النسخ", "إمالة", "تشغيل", "إيقاف"], ["fr", "Français", "Joyeux Noël", "Bonne année", "Avec affection,", "Que votre foyer résonne de rires et que cette année vous apporte de belles surprises !", "Pour vous", "Une surprise de Noël vous attend !", "Ouvrir le cadeau", "Créer et partager", "Votre nom", "Votre message (facultatif)", "Partager", "Copier le lien", "Aperçu", "Lien copié", "Incliner", "Lecture", "Pause"], ["es", "Español", "¡Feliz Navidad!", "¡Feliz Año Nuevo!", "Con cariño,", "¡Que tu hogar se llene de risas y el nuevo año te traiga mucha alegría!", "Para ti", "¡Te espera una sorpresa de Navidad!", "Abre tu regalo", "Crear y compartir", "Tu nombre", "Tu mensaje (opcional)", "Compartir", "Copiar enlace", "Vista previa", "Enlace copiado", "Inclinar", "Música", "Pausa"], ["de", "Deutsch", "Frohe Weihnachten", "Frohes neues Jahr", "Alles Liebe,", "Möge dein Zuhause voller Lachen sein und das neue Jahr voller schöner Momente!", "Für dich", "Eine Weihnachtsüberraschung wartet auf dich!", "Geschenk öffnen", "Gruß teilen", "Dein Name", "Nachricht (optional)", "Teilen", "Link kopieren", "Vorschau", "Link kopiert", "Neigen", "Musik", "Pause"], ["pt", "Português", "Feliz Natal", "Feliz Ano Novo", "Com carinho,", "Que sua casa se encha de risos e o ano novo traga muita alegria!", "Para você", "Uma surpresa de Natal espera por você!", "Abrir presente", "Criar e enviar", "Seu nome", "Sua mensagem (opcional)", "Compartilhar", "Copiar link", "Prévia", "Link copiado", "Inclinar", "Tocar", "Pausar"], ["it", "Italiano", "Buon Natale", "Felice anno nuovo", "Con affetto,", "Che la tua casa sia piena di sorrisi e il nuovo anno di bei ricordi!", "Per te", "Ti aspetta una sorpresa di Natale!", "Apri il regalo", "Crea e condividi", "Il tuo nome", "Messaggio (facoltativo)", "Condividi", "Copia link", "Anteprima", "Link copiato", "Inclina", "Musica", "Pausa"], ["zh", "简体中文", "圣诞快乐", "新年快乐", "送上祝福的", "愿你的家充满欢笑，新的一年留下美好回忆！", "送给你", "一份圣诞惊喜等着你！", "打开礼物", "制作并分享", "你的名字", "留言（选填）", "分享", "复制链接", "预览", "已复制", "倾斜", "播放", "暂停"], ["ja", "日本語", "メリークリスマス", "よいお年を", "心を込めて", "笑顔あふれるクリスマスと、素敵な新年をお迎えください！", "あなたへ", "クリスマスのサプライズです！", "プレゼントを開ける", "作って送る", "お名前", "メッセージ（任意）", "共有", "リンクをコピー", "プレビュー", "コピーしました", "傾き", "再生", "一時停止"], ["ko", "한국어", "메리 크리스마스", "새해 복 많이 받으세요", "사랑을 담아,", "가정에 웃음이 가득하고 새해에는 행복한 추억이 쌓이길 바랍니다!", "당신에게", "크리스마스 깜짝 선물이 도착했어요!", "선물 열기", "만들고 공유하기", "보내는 사람", "메시지 (선택 사항)", "공유", "링크 복사", "미리보기", "복사 완료", "기울이기", "재생", "일시정지"], ["ru", "Русский", "С Рождеством!", "С Новым годом!", "С любовью,", "Пусть дом наполнится смехом, а новый год принесёт много радости!", "Для вас", "Вас ждёт рождественский сюрприз!", "Открыть подарок", "Создать и отправить", "Ваше имя", "Сообщение (необязательно)", "Поделиться", "Копировать ссылку", "Просмотр", "Ссылка скопирована", "Наклон", "Музыка", "Пауза"], ["id", "Bahasa Indonesia", "Selamat Natal", "Selamat Tahun Baru", "Salam hangat,", "Semoga rumahmu penuh tawa dan tahun baru membawa banyak kebahagiaan!", "Untukmu", "Ada kejutan Natal untukmu!", "Buka hadiah", "Buat dan bagikan", "Nama pengirim", "Pesan (opsional)", "Bagikan", "Salin tautan", "Pratinjau", "Tautan disalin", "Miringkan", "Putar", "Jeda"], ["fil", "Filipino", "Maligayang Pasko", "Manigong Bagong Taon", "Nagmamahal,", "Sana ay mapuno ng tawanan ang inyong tahanan at ng saya ang bagong taon!", "Para sa iyo", "May sorpresa para sa iyo ngayong Pasko!", "Buksan ang regalo", "Gumawa at ibahagi", "Pangalan mo", "Mensahe (opsyonal)", "Ibahagi", "Kopyahin ang link", "Silipin", "Nakopya na", "Ikiling", "Patugtugin", "Ihinto"]]
+let w,h,u,ready=false
+const languages=new Map(translations.map(row=>[row[0],row]))
+function matchLang(value){
+ const code=String(value||'').toLowerCase().split(/[-_]/)[0]
+ return languages.has(code)?code:({tl:'fil',in:'id',cmn:'zh'})[code]
+}
+function preferred(){
+ let saved
+ try{saved=localStorage.getItem('wishbell.lang')}catch{}
+ return matchLang(q.get('lang'))||matchLang(saved)||(navigator.languages||[]).map(matchLang).find(Boolean)||matchLang(navigator.language)||'en'
+}
+let code=preferred(),L=languages.get(code)
+function sign(name){
+ if(!name)return ''
+ if(code==='zh')return '来自 '+name+' 的祝福'
+ if(code==='ja')return name+' より'
+ if(code==='ko')return name+' 드림'
+ return L[4]+' '+name
+}
+const picker=$('lang')
+for(const [key,row] of languages){
+ const option=document.createElement('option')
+ option.value=key;option.textContent=row[1];option.lang=key;option.dir='auto';picker.append(option)
+}
+picker.value=code
+picker.onchange=()=>{
+ code=picker.value;L=languages.get(code)
+ try{localStorage.setItem('wishbell.lang',code)}catch{}
+ try{const url=new URL(location.href);url.searchParams.set('lang',code);history.replaceState(null,'',url)}catch{}
+ ui()
+}
+
+const song=$('carol'),toggle=$('sound')
+
+function soundLabel(){
+ const playing=!song.paused
+ toggle.textContent=playing?'Ⅱ '+L[18]:'♫ '+L[17]
+ toggle.setAttribute('aria-pressed',String(playing))
+}
+function startSong(){song.play().catch(soundLabel)}
+song.volume=.46
+song.onplaying=song.onpause=soundLabel
+toggle.onclick=()=>{if(song.paused)startSong();else song.pause()}
+soundLabel()
+s.value=(q.get('from')||'').slice(0,36)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const note=$('note'),gate=$('gate')
+note.value=(q.get('msg')||'').slice(0,120)
+let opened=false,began=-1e6,dots=[],bursts=[],timer
+function message(){return note.value.trim()||L[5]}
+function countdown(now=Date.now()){
+ const lines=[]
+ for(const [date,label] of [['2026-12-25','🎄'],['2027-01-01','🎆']]){
+ let sec=Math.ceil((Date.parse(date+'T00:00:00+05:30')-now)/1000)
+ if(sec<=-86400)continue
+ const hhmmss=[3600,60,1].map((d,i)=>String(Math.floor(sec/d)%(i?60:24)).padStart(2,'0')).join(':')
+ const days=sec<=0?'':new Intl.NumberFormat(code,{style:'unit',unit:'day',unitDisplay:'short'}).format(Math.floor(sec/86400))
+ lines.push(label+'  '+(sec<=0?new Intl.RelativeTimeFormat(code,{numeric:'auto'}).format(0,'day'):days+'  '+hhmmss))
+ }
+ $('clock').textContent=lines.join('\n');$('clock').hidden=!lines.length
+}
+function labels(){
+ $('who').textContent=s.value.trim()?sign(s.value.trim()):L[6]
+ $('intro').textContent=L[7]
+ $('action').textContent=L[8]
+ $('words').textContent=message()
+ note.placeholder=L[11]
+ note.setAttribute('aria-label',note.placeholder)
+ countdown()
+}
+function showLetter(){clearTimeout(timer);$('words').textContent=message();$('letter').hidden=false;timer=setTimeout(()=>$('letter').hidden=true,8500)}
+$('read').onclick=showLetter
+$('letter').onclick=()=>$('letter').hidden=true
+$('unwrap').onclick=()=>{
+ if(opened)return
+ opened=true;began=performance.now();startSong();gate.classList.add('open')
+ document.body.classList.remove('closed')
+ if(ready)paintScene(began)
+ setTimeout(()=>{gate.hidden=true;showLetter()},reduced?0:920)
+}
+function sample(){
+ dots=[]
+ if(!s.value.trim()||reduced)return
+ const y0=962,pix=g.getImageData(0,y0,w,134).data
+ for(let y=0;y<134;y+=4)for(let x=0;x<w;x+=4)if(pix[(x+y*w)*4+3]>165)dots.push([x,y+y0,Math.random()*6.28,60+Math.random()*300])
+}
+function lettering(t){
+ const k=reduced?1:Math.max(0,Math.min(1,(t-began-500)/1700))
+ if(k===1||!dots.length){a.drawImage(base,0,0);return}
+ const top=962
+ a.drawImage(base,0,0,w,top,0,0,w,top)
+ a.save();a.globalAlpha=Math.max(0,(k-.68)/.32);a.drawImage(base,0,top,w,h-top,0,top,w,h-top)
+ a.globalAlpha=(1-k**7)*.95;a.fillStyle='#ffe188'
+ for(const [x,y,ang,r] of dots){const d=r*(1-k)**2;a.fillRect(x+d*Math.cos(ang),y+d*Math.sin(ang),3,3)}
+ a.restore()
+}
+c.addEventListener('pointerdown',e=>{
+ if(!opened||!ready)return
+ let rect=c.getBoundingClientRect()
+ bursts.push([(e.clientX-rect.left)*w/rect.width,(e.clientY-rect.top)*h/rect.height,performance.now(),Math.random()*360])
+ bursts=bursts.slice(-6)
+ if(reduced){paintScene(performance.now());extras(performance.now()+320);setTimeout(()=>paintScene(performance.now()),500)}
+})
+function extras(t){
+ a.save()
+ const p=(t-began)/2400
+ if(!reduced&&p>=0&&p<1){
+ a.globalAlpha=1-p**3
+ for(let i=0;i<105;i++){
+ a.save();a.translate(w/2+Math.sin(i*17)*p*w*.95,h*.51-p*(900+i%11*135)+p*p*2900)
+ a.rotate(i+p*14);a.fillStyle=['#fff0ba','#f8bc3c','#ff4549'][i%3];a.fillRect(-5,-10,10,20);a.restore()
+ }}
+ a.globalAlpha=1;bursts=bursts.filter(b=>t-b[2]<1300)
+ for(const [x,y,time,hue] of bursts){
+ let f=Math.max(0,(t-time)/1300)
+ a.globalAlpha=1-f*f;a.lineWidth=4;a.lineCap='round'
+ for(let j=0;j<56;j++){
+ let ang=j*2.4,r=(.55+.45*Math.sin(j*17)**2)*Math.min(270,w*.31)
+ a.strokeStyle=j%3?'hsl('+hue+' 100% 72%)':'#fff6ad';a.beginPath()
+ for(let k of [Math.max(0,f-.09),f]){let d=r*(1-Math.exp(-4*k));a.lineTo(x+Math.cos(ang)*d,y+Math.sin(ang)*d+120*k*k)}
+ a.stroke()
+ }}
+ a.restore()
+}
+labels();setInterval(()=>countdown(),1000)
+const landscape=document.createElement('canvas')
+function fireworks(t){
+ a.save()
+ a.globalCompositeOperation='lighter'
+ a.lineCap='round'
+ const colors=['#ffae39','#ff396c','#38bcff','#b461ff','#49ffbd']
+ for(let i=0;i<4;i++){
+ const n=t+3250-i*810,cycle=Math.floor(n/3240),age=n%3240
+ if(age>2560)continue
+ const k=cycle*4+i,x=w*(i%2?.84:.16)+Math.sin(k*7)*w*.05,y=355+(i>1?380:0)+Math.cos(k*5)*80
+ const color=colors[k%5]
+ a.strokeStyle=color
+ if(age<620){
+ const p=age/620
+ a.beginPath()
+ for(let j=0;j<12;j++){
+ const z=Math.max(0,p-j*.016)
+ a.lineTo(x+95*(i%2?1:-1)*(1-z),y+(1120-y)*(1-z)**1.6)
+ }
+ a.lineWidth=3;a.stroke()
+ a.fillStyle='#fff3b4';a.beginPath();a.arc(x+95*(i%2?1:-1)*(1-p),y+(1120-y)*(1-p)**1.6,5,0,7);a.fill()
+ continue
+ }
+ const f=(age-620)/1940,R=Math.min(265,w*.225)
+ const light=a.createRadialGradient(x,y,0,x,y,R)
+ light.addColorStop(0,color);light.addColorStop(1,'transparent')
+ a.globalAlpha=.35*(1-f)**3;a.fillStyle=light;a.fillRect(x-R,y-R,2*R,2*R)
+ for(let j=0;j<86;j++){
+ const theta=j*2.39996+k,dist=R*(.55+.45*Math.sin(j*17+k)**2)*(j%3?1:.55)
+ const dx=Math.cos(theta)*dist,dy=Math.sin(theta)*dist
+ a.strokeStyle=j%4?color:'#ffe7aa'
+ a.globalAlpha=(1-f**2)*(.73+.26*Math.sin(j+f*38))
+ a.lineWidth=2.8*(1-f)+1
+ a.beginPath()
+ for(let l=0;l<4;l++){
+ const v=Math.max(0,f-l*.019),r=1-Math.exp(-4*v)
+ a.lineTo(x+dx*r,y+dy*r+137*v*v)
+ }
+ a.stroke()
+ }
+ a.globalAlpha=1
+ }
+ a.restore()
+}
+const team=new Image()
+team.src='sleigh.webp'
+const glove=new Path2D('M285 206 L282 191 Q273 181 270 163 L259 151 Q256 140 267 144 Q276 145 283 158 L287 113 Q290 102 300 110 L301 142 L310 109 Q316 99 323 109 L317 143 L327 116 Q333 106 340 116 L329 150 L343 132 Q355 125 354 137 L340 163 Q339 191 329 201 L325 211 Q307 223 285 206Z')
+function wrist(ctx){
+ ctx.scale((w<1270?w:Math.min(.94*w,2300))/941,h/1672)
+ ctx.translate(0,1050)
+}
+function clearHand(){
+ g.save();wrist(g)
+ let sky=g.createLinearGradient(0,90,0,211)
+ sky.addColorStop(0,'#0a264d00');sky.addColorStop(.32,'#0e2c55');sky.addColorStop(1,'#273d65')
+ g.beginPath();g.moveTo(248,85);g.lineTo(373,85);g.lineTo(363,162);g.lineTo(329,205);g.lineTo(281,194);g.lineTo(251,160);g.closePath()
+ g.fillStyle=sky;g.fill()
+ g.clip(glove);g.fillStyle='#102f57';g.fillRect(250,98,110,90)
+ g.restore()
+}
+function motion(t){
+ a.save();wrist(a)
+ const p=t%4400/4400,angle=.33*Math.sin(8*Math.PI*p)*Math.min(1,p*14,Math.max(0,(.77-p)*12))
+ a.translate(306,201);a.rotate(angle);a.translate(-306,-201)
+ a.clip(glove);a.drawImage(bg,0,-1050);a.restore()
+ if(!team.naturalWidth)return
+ const width=Math.min(w*.54,535),height=width*team.height/team.width
+ const phase=((t+3200)%12500)/12500
+ const x=(w+width*1.5)*phase-width*1.18
+ const y=272+18*Math.sin(phase*6.28)+9*Math.sin(t*.003)
+ a.save();a.translate(x+width/2,y);a.rotate(-.046+.034*Math.cos(t*.003))
+ for(let j=0;j<32;j++){
+ let f=(j/32+t*.0006)%1
+ a.globalAlpha=(1-f)*.93;a.fillStyle='#ffdd86';a.beginPath();a.arc(-width*(.42+f*.55),height*.23+Math.sin(j*67)*f*34,1+j%4,0,7);a.fill()
+ }
+ a.globalAlpha=1;a.drawImage(team,-width/2,-height/2,width,height);a.restore()
+}
+
+const glint=document.createElement('canvas'),shine=glint.getContext('2d')
+const tilt=$('tilt'),clamp=v=>Math.max(-1,Math.min(1,v))
+let origin=null,tx=0,ty=0,dx=0,dy=0,tracking=false,timeout
+function sensor(e){
+ if(!Number.isFinite(e.gamma)||!Number.isFinite(e.beta))return
+ origin??=[e.gamma,e.beta]
+ tx=clamp((e.gamma-origin[0])/24);ty=clamp((e.beta-origin[1])/24)
+}
+function disableTilt(failed){
+ clearTimeout(timeout);window.removeEventListener('deviceorientation',sensor)
+ tracking=false;origin=null;tx=ty=0;tilt.setAttribute('aria-pressed','false')
+ if(failed){tilt.textContent='📱 ✕';setTimeout(()=>tilt.hidden=true,2400)}
+}
+tilt.hidden=reduced||!window.DeviceOrientationEvent||!navigator.maxTouchPoints
+tilt.onclick=async()=>{
+ if(tracking)return disableTilt(false)
+ try{
+ if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')return disableTilt(true)
+ tracking=true;tilt.setAttribute('aria-pressed','true')
+ window.addEventListener('deviceorientation',sensor)
+ timeout=setTimeout(()=>{if(!origin)disableTilt(true)},3200)
+ }catch{disableTilt(true)}
+}
+const bulbs=[[433,483],[431,517],[444,531],[417,546],[447,563],[411,580],[459,590],[394,602],[435,617],[400,632],[462,642],[373,660],[428,675],[390,694],[452,702],[366,722],[413,744],[457,755],[348,766]]
+function disk(x,y,r,color){a.fillStyle=color;a.beginPath();a.arc(x,y,r,0,Math.PI*2);a.fill()}
+function glow(x,y,r,color){
+ const l=a.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,color);l.addColorStop(1,'transparent')
+ a.fillStyle=l;a.fillRect(x-r,y-r,r*2,r*2)
+}
+function sky(t){
+ const sec=t/1000,date=new Date(),hour=date.getHours()+date.getMinutes()/60
+ const day=Math.max(0,Math.min(1,hour-5.5,19-hour)),dusk=Math.max(0,1-Math.min(Math.abs(hour-6),Math.abs(hour-18))/1.6)
+ a.save()
+ const tint=a.createLinearGradient(0,175,0,1130)
+ tint.addColorStop(0,'transparent');tint.addColorStop(.25,'#258acb');tint.addColorStop(.86,'#85cee9');tint.addColorStop(1,'transparent')
+ a.globalAlpha=.42*day;a.fillStyle=tint;a.fillRect(0,175,w,955)
+ a.globalCompositeOperation='screen'
+ a.globalAlpha=dusk*.57;glow(w*.24,975,w*.7,'#ff874e')
+ a.translate(dx*18,dy*10)
+ for(let j=0;j<3;j++){
+ const l=a.createLinearGradient(0,250,0,760)
+ l.addColorStop(0,'transparent');l.addColorStop(.68,['#32ffbe','#24c4ff','#bd6eff'][j]);l.addColorStop(1,'transparent')
+ a.fillStyle=l
+ const step=w/130
+ for(let i=-6;i<137;i++){
+ const f=i/130,Y=505+j*60+88*Math.sin(f*7+sec*.32+j*.8)+38*Math.sin(f*14-sec*.46)
+ a.globalAlpha=(.18-.085*day)*(.83+.17*Math.sin(i*3.7+sec))* (.74+.26*Math.cos(f*6.28))
+ a.fillRect(i*step,220,step+1,Y-220)
+ }
+ }
+ a.globalAlpha=1
+ const mx=w*.76,my=308,R=Math.min(69,w*.078)
+ glow(mx,my,R*2.6,'#c9eaffaa')
+ const moon=a.createRadialGradient(mx-R*.32,my-R*.28,1,mx,my,R)
+ moon.addColorStop(0,'#fffde8');moon.addColorStop(.8,'#e4ecf7');moon.addColorStop(1,'#a4b8db')
+ a.globalCompositeOperation='source-over';disk(mx,my,R,moon)
+ for(let i=0;i<40;i++)disk(mx+Math.cos(i*2.4)*R*.8*Math.sqrt(i/40),my+Math.sin(i*2.4)*R*.8*Math.sqrt(i/40),R*(.04+.08*Math.sin(i)**2),'#607e9920')
+ for(let j=0;j<5;j++){
+ const x=((sec*(11+3*j)+j*599)%(w+560))-280,y=340+(j*143)%600
+ a.save();a.translate(x,y);a.scale(1,.27)
+ for(let k=-2;k<=2;k++)glow(k*63,Math.sin(k*3+j)*43,138,'#c2e2ff24')
+ a.restore()
+ }
+ const f=((t+1100)%6400)/1650
+ if(f<1){
+ const x=w*(.98-f*.92),y=270+f*395
+ a.globalAlpha=Math.sin(f*Math.PI);const tail=a.createLinearGradient(x,y,x+175,y-87)
+ tail.addColorStop(0,'#fffde6');tail.addColorStop(1,'transparent')
+ a.strokeStyle=tail;a.lineWidth=3;a.beginPath();a.moveTo(x,y);a.lineTo(x+175,y-87);a.stroke();glow(x,y,22,'white');disk(x,y,4,'#fff')
+ }
+ a.restore()
+ const span=w<1270?w:Math.min(w*.94,2300)
+ a.save();a.globalCompositeOperation='screen'
+ bulbs.forEach(([px,py],i)=>{
+ const x=w-(470-px)*span/470,y=py*h/835
+ a.globalAlpha=.15+.85*Math.pow(.5+.5*Math.sin(sec*2.9+i*4),2)
+ glow(x,y,i?28:62,['#ffd253','#ff6445','#66efff'][i%3]);disk(x,y,i?4:8,'#fff8cc')
+ })
+ for(let i=0;i<15;i++){
+ const k=(sec*.17+i/15)%1
+ a.globalAlpha=.26*Math.sin(Math.PI*k)
+ glow(209*span/470-60*k+Math.sin(k*9-sec)*k*23,611*h/835-182*k,10+k*47,'#d6e5f8')
+ }
+ a.restore()
+}
+function snow(t){
+ a.save()
+ for(const [x,y,r] of particles){
+ const depth=r*r/25,X=(x*(w+100)+50+Math.sin(t/1400+y*37)*26+dx*depth*45+w+100)%(w+100)-50,Y=(y*h+t*(.028+.205*depth)+dy*depth*27+h+30)%(h+60)-30
+ if(depth>.78)glow(X,Y,r*2.5,'#ffffffa6')
+ else disk(X,Y,1+depth*5,'#ffffffac')
+ }
+ a.restore()
+}
+function paintScene(t){
+ dx+=(tx-dx)*.12;dy+=(ty-dy)*.12
+ const z=1.042+.017*Math.sin(t/2800)
+ a.save()
+ a.translate(w*(.5+.014*dx+.006*Math.sin(t/3200)),h*(.5+.012*dy+.005*Math.sin(t/2500)))
+ a.scale(z,z)
+ a.translate(-w/2,-h/2)
+ a.drawImage(landscape,0,0)
+ sky(t)
+ fireworks(t)
+ motion(t)
+ a.restore()
+
+ // Keep all the lines aligned, with a slow rise and a small change of depth.
+ const breath=1+.009*Math.sin(t/1160)
+ a.save()
+ a.translate(w/2,720+7*Math.sin(t/960))
+ a.scale(breath,breath)
+ a.translate(-w/2,-720)
+ lettering(t)
+ const phase=t%7800/3300
+ if(phase<1 && (reduced||t-began>2200)){
+  const band=Math.min(180,w*.19),x=(w+band*4)*phase-band*2
+  shine.clearRect(0,0,w,h)
+  shine.drawImage(base,0,0)
+  shine.globalCompositeOperation='source-in'
+  const light=shine.createLinearGradient(x-band+90,700,x+band+90,700+band*.26)
+  light.addColorStop(0,'rgba(255,255,245,0)')
+  light.addColorStop(.5,'rgba(255,255,245,.32)')
+  light.addColorStop(1,'rgba(255,255,245,0)')
+  shine.fillStyle=light
+  shine.fillRect(0,0,w,h)
+  shine.globalCompositeOperation='source-over'
+  a.drawImage(glint,0,0)
+ }
+ a.restore()
+}
+function draw(){
+if(!ready)return
+h=1600;w=Math.round(h*c.clientWidth/c.clientHeight);u=Math.min(w/900,1.18)
+base.width=c.width=w;base.height=c.height=h
+let b=bg.width,d=bg.height
+if(w<1270)g.drawImage(bg,0,0,w,h)
+else{
+g.drawImage(bg,0,d*.23,b,d*.28,0,0,w,h)
+let n=Math.max(1,Math.round(w/1100)),v=w/n
+for(let j=0;j<n;j++){g.save();g.translate(j*v,0);if(j%2){g.translate(v,0);g.scale(-1,1)}g.drawImage(bg,0,0,b,d*.25,0,0,v,400);g.restore()}
+let side=Math.min(w*.47,1150)
+g.drawImage(bg,0,d*.51,b*.5,d*.49,0,816,side,784)
+g.drawImage(bg,b*.5,d*.51,b*.5,d*.49,w-side,816,side,784)
+g.drawImage(bg,b*.447,d*.51,b*.14,d*.49,side,816,w-side*2,784)
+let shade=g.createLinearGradient(0,816,0,1130);shade.addColorStop(0,'#051937');shade.addColorStop(1,'#05193700');g.fillStyle=shade;g.fillRect(0,816,w,314)
+}
+clearHand();landscape.width=w;landscape.height=h;landscape.getContext('2d').drawImage(base,0,0)
+g.clearRect(0,0,w,h)
+g.textAlign='center';g.shadowColor='#021024';g.shadowBlur=16
+function line(t,y,f,gold=false,italic=false){
+ g.save()
+ g.direction=document.documentElement.dir
+ const font=(italic&&['en','fr','de','it','pt','es','id','fil','ru'].includes(code)?'italic ':'')+'bold '
+ const family='px Georgia,system-ui,serif'
+ g.font=font+(f*u)+family
+ const size=f*u*Math.min(1,w*.91/Math.max(1,g.measureText(t).width)),depth=Math.max(2,Math.round(size*.068))
+ g.font=font+size+family
+ let grad=g.createLinearGradient(0,y-size*.81,0,y)
+ const palette=gold?['#ffef9d','#fffedd','#ffc347','#ffe492','#ffab24']:['#bdeaff','#fff','#e5f1ff','#fff','#aad5ff']
+ palette.forEach((color,i)=>grad.addColorStop(i/4,color))
+ g.lineJoin='round';g.lineWidth=Math.max(1,size*.019)
+ for(let j=depth;j>0;j--){
+ g.fillStyle=g.strokeStyle=gold?(j>depth*.6?'#72300b':'#b65b13'):(j>depth*.6?'#193461':'#527db2')
+ g.strokeText(t,w/2+j*.34,y+j,w*.91);g.fillText(t,w/2+j*.34,y+j,w*.91);g.shadowBlur=0
+ }
+ g.strokeStyle=gold?'#fff7bf':'#ffffff';g.lineWidth=Math.max(1,size*.012);g.strokeText(t,w/2,y-1,w*.91)
+ g.fillStyle=grad;g.fillText(t,w/2,y,w*.91);g.restore()
+}
+let name=s.value.trim()
+const signature=sign(name)
+if(code==='en'){
+ line('Merry',426,72,false,true);line('Christmas',568,140,true,true);line('✦  and a Happy  ✦',645,49,false,true);line('New Year',766,116,false,true)
+}else{
+line('✦   ✧   ✦',404,49,true)
+line(L[2],553,129,true,true)
+line('✧',632,46,false)
+line(L[3],757,115,false,true)
+}
+line('2027',917,150,true)
+if(signature)line(signature,1058,65,true,true)
+c.setAttribute('aria-label',greeting())
+sample();glint.width=w;glint.height=h;paintScene(performance.now())
+}
+let particles=Array.from({length:125},()=>[Math.random(),Math.random(),Math.random()*4+1])
+let last=0
+function frame(t){if(opened&&ready&&t-last>42){last=t;paintScene(t);extras(t);snow(t)}requestAnimationFrame(frame)}
+function greeting(){
+ const name=s.value.trim()
+ return (code==='en'?'Merry Christmas and a Happy New Year':L[2]+' ✨ '+L[3])+' 2027\n'+message()+(name?'\n\n'+sign(name):'')
+}
+function ui(){
+ const root=document.documentElement
+ root.lang=code;root.dir=['ar','ur'].includes(code)?'rtl':'ltr'
+ document.title=L[2]+' • '+L[3]+' 2027'
+ tilt.textContent='📱 '+L[16];labels();soundLabel()
+ for(const [id,text] of Object.entries({edit:L[9],lab:L[10],share:'WhatsApp · '+L[12],copy:L[13],view:L[14]}))$(id).textContent=text
+ $('read').setAttribute('aria-label',L[11]);$('msg').textContent=''
+ draw()
+}
+ui()
+$('edit').onclick=()=>{$('msg').textContent='';$('box').showModal();s.select()}
+$('done').onclick=()=>$('box').close()
+$('view').onclick=()=>{$('box').close();began=performance.now();draw();showLetter()}
+note.oninput=()=>{$('msg').textContent='';$('words').textContent=message();c.setAttribute('aria-label',greeting())}
+s.oninput=()=>{labels();$('msg').textContent='';draw()}
+function link(){let url=new URL(location.pathname,location.origin);url.search=new URLSearchParams({from:s.value.trim(),msg:note.value.trim(),lang:code});return url.href}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('msg').textContent=L[15]}catch{prompt(L[13],link())}}
+$('share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('🎄 '+greeting()+' ✨\n'+link()),'_blank','noopener')
+$('save').onclick=()=>{if(!ready)return;let el=document.createElement('a');el.href=c.toDataURL('image/jpeg',.94);el.download='Christmas-New-Year-2027.jpg';el.click()}
+team.onload=()=>{if(ready)draw()};bg.onload=()=>{ready=true;ui();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)};bg.src='night.webp';window.onresize=draw
+</script></html>
