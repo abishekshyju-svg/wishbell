@@ -495,7 +495,6 @@ body.closed.with-banner main{height:calc(100svh - 90px)}
  if(location.hostname!=='giftwishes.pages.dev')return
  const slot=document.getElementById('sponsor')
  const nativeId='b007668c69017d7530848ff17a7067ea'
- const bannerId='4dbf70d273ad82ebd773921119ff0a4d'
  function place(native){
   slot.querySelector('iframe')?.remove()
   const bannerFits=innerWidth>=320&&innerHeight>=580
@@ -511,9 +510,8 @@ body.closed.with-banner main{height:calc(100svh - 90px)}
   ad.height=native?'320':'50'
   ad.loading=native?'lazy':'eager'
   const head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="origin"><style>body{margin:0}</style>'
-  ad.srcdoc=head+(native?
-   '<div id="container-'+nativeId+'"></div><script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/'+nativeId+'"><\/script>':
-   '<script>window.atOptions={key:"'+bannerId+'",format:"iframe",height:50,width:320,params:{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/'+bannerId+'"><\/script>')
+  if(native)ad.srcdoc=head+'<div id="container-'+nativeId+'"></div><script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/'+nativeId+'"><\/script>'
+  else ad.src='./banner.html'
   slot.append(ad)
  }
  place(false)
