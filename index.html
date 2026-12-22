@@ -483,4 +483,43 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('m
 $('share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('🎄 '+greeting()+' ✨\n'+link()),'_blank','noopener')
 $('save').onclick=()=>{if(!ready)return;let el=document.createElement('a');el.href=c.toDataURL('image/jpeg',.94);el.download='Christmas-New-Year-2027.jpg';el.click()}
 team.onload=()=>{if(ready)draw()};bg.onload=()=>{ready=true;ui();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)};loadWide();bg.src='night.webp';window.onresize=draw
-</script></html>
+</script><style>
+#sponsor{background:#04132b;color:#d2d8e4;text-align:center;font:11px system-ui;padding:7px 0 12px;letter-spacing:1px}
+#sponsor[hidden]{display:none}
+#sponsor iframe{display:block;border:0;margin:6px auto 0;max-width:100%;background:transparent}
+body.closed.with-banner main{height:calc(100svh - 90px)}
+</style>
+<aside id="sponsor" hidden aria-label="Advertisement"><span>Advertisement</span></aside>
+<script>
+(()=>{
+ // Enable only after confirming that this deployment permits monetization.
+ const adsEnabled=false
+ if(!adsEnabled || location.hostname!=='giftwishes.vercel.app')return
+ const slot=document.getElementById('sponsor')
+ const nativeId='d7680d982249477952ded714532b393e'
+ const bannerId='24d34a3bc85a56b03072e1aeec5150f1'
+ function place(native){
+  slot.querySelector('iframe')?.remove()
+  const bannerFits=innerWidth>=320&&innerHeight>=580
+  document.body.classList.toggle('with-banner',!native&&bannerFits)
+  slot.hidden=!native&&!bannerFits
+  window.dispatchEvent(new Event('resize'))
+  if(slot.hidden)return
+  const ad=document.createElement('iframe')
+  ad.title='Advertisement'
+  ad.referrerPolicy='origin'
+  ad.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox'
+  ad.width=native?'100%':'320'
+  ad.height=native?'320':'50'
+  ad.loading=native?'lazy':'eager'
+  const head='<meta charset="utf-8"><meta name="referrer" content="origin"><style>body{margin:0}</style>'
+  ad.srcdoc=head+(native?
+   '<div id="container-'+nativeId+'"></div><script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/'+nativeId+'"><\/script>':
+   '<script>var atOptions={key:"'+bannerId+'",format:"iframe",height:50,width:320,params:{}};<\/script><script data-cfasync="false" src="https://bicea.org/22/'+bannerId+'"><\/script>')
+  slot.append(ad)
+ }
+ place(false)
+ document.getElementById('unwrap').addEventListener('click',()=>place(true),{once:true})
+})()
+</script>
+</body></html>
